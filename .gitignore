@@ -8,7 +8,8 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
+/build/*
+!/build/Dockerfile.test
 develop-eggs/
 dist/
 downloads/
