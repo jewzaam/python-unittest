@@ -19,7 +19,7 @@ build-test-container:
 # use the test container to run a test
 .PHONY: test-container
 test-container: build-test-container
-	$(CONTAINER_ENGINE) run --rm -v `pwd -P`:`pwd -P` $(REPO_NAME):test /bin/sh -c "cd `pwd`; python -m unittest discover src -vvv"; \
+	$(CONTAINER_ENGINE) run --rm -v $(abspath .):$(abspath .) $(REPO_NAME):test /bin/sh -c "cd $(abspath .); python -m unittest discover src -vvv"
 
 # clean anything we have created
 .PHONY: clean
